@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1b1b">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>PSI Autocenter</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&amp;family=Outfit:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#1b1b1b;font-family:'Outfit',Arial,sans-serif;color:#fff}
+.hd{font-family:'Orbitron',Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
+.nav a{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;transition:opacity .2s}
+.nav a:hover{opacity:.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.spec{flex:1;min-width:120px;text-align:center;padding:36px 10px 28px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#5a5a5a;letter-spacing:.06em;border-left:1px solid #333}
+.spec i{display:block;font-style:normal;font-size:20px;margin-bottom:10px;color:#777}
+.spec.on,.spec.on i{color:#fff}
+.ph{background:linear-gradient(135deg,#2c2c2c,#161616);color:#8a8a8a;font-size:11px;letter-spacing:.14em;display:flex;align-items:center;justify-content:center;text-align:center}
+.sec{font-size:26px;font-weight:700;display:flex;align-items:center;gap:14px;margin:0;border-left:3px solid #d8140f;padding-left:12px;line-height:1}
+.sec b{font-weight:900}.sec em{font-style:normal;font-weight:400;font-family:'Outfit',sans-serif;text-transform:none;letter-spacing:0}
+.tab{min-height:44px;display:inline-flex;align-items:center;font-size:13px;color:#cfcfcf;padding:7px 18px;border-radius:99px;transition:background .2s}
+.tab.on{background:#d8140f;color:#fff;font-family:'Orbitron',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em}
+.tab:hover{background:#2d2d2d}.tab.on:hover{background:#e2201a}
+.brand{display:flex;align-items:center;justify-content:center;height:134px;border:1px solid #262626;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d0d0d0;transition:background .25s}
+.brand:hover{background:#232323}
+.card{padding:22px 24px 26px;background:linear-gradient(160deg,#3b3b3b,#1d1d1d 55%);clip-path:polygon(9% 0,91% 0,100% 5%,100% 95%,91% 100%,9% 100%,0 95%,0 5%);box-sizing:border-box;transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.carph{height:120px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;line-height:1.5}
+.card h3 span{font-size:10px}
+.card p{margin:0 0 16px;font-size:10.5px;line-height:1.55;color:#d6d6d6}
+.ghost{display:block;text-align:center;border:1px solid #9a9a9a;border-radius:99px;padding:9px;font-size:11px;transition:background .2s,color .2s}
+.ghost:hover{background:#fff;color:#111}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:880px;margin:0 auto}
+.fl a{display:flex;align-items:center;min-height:44px;font-size:11px;color:#d4d4d4}.fl a:hover{color:#fff}
+.fl h4{font-size:11px;font-weight:500;margin:0 0 22px;letter-spacing:.04em}
+
+.spec{color:#d0d0d0!important}.spec i{color:#d8140f!important}.spec.on,.spec.on span{color:#fff!important}
+.dif{padding:34px 26px;border-left:1px solid #262626;transition:background .25s}.dif:hover{background:#232323}
+.dif b{display:block;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.dif span{font-size:12.5px;line-height:1.5;color:#cfcfcf}
+.eye{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ff8a84;margin:0 0 14px}
+.fld{display:block;width:100%;box-sizing:border-box;background:#161616;border:1px solid #444;border-radius:12px;padding:12px 14px;color:#fff;font:13px 'Outfit',sans-serif;margin-bottom:10px}
+.field-label{display:block;margin-bottom:8px;color:#fff;font-size:13px;font-weight:600}
+.btn{display:inline-block;background:#d8140f;color:#fff;border:0;border-radius:99px;padding:13px 28px;font:700 12px 'Orbitron',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.btn:hover{background:#e8281f}
+.btn{transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.stars{color:#ffb020;letter-spacing:.15em;font-size:14px;margin-bottom:12px}
+
+@keyframes rise-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes car-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise-in .7s cubic-bezier(.2,.7,.25,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.08s}
+  .hero-copy>*:nth-child(3){animation-delay:.16s}
+  .hero-car{animation:car-float 5s ease-in-out 1s infinite}
+}
+.motion-ready .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1)}
+.motion-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+.motion-ready #servicos .card.is-visible:hover,.motion-ready #avaliacoes .card.is-visible:hover{transform:translateY(-3px)}
+:root{color-scheme:dark;--color-bg:#1b1b1b;--color-surface:#202020;--color-surface-raised:#292929;--color-text:#fff;--color-muted:#d0d0d0;--color-accent:#d8140f;--color-focus:#ffd6d3;--space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2rem;--space-5:3rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{min-width:320px;background:var(--color-bg);color:var(--color-text);font-size:1rem;line-height:1.5}
+img{max-width:100%}
+a,button,input,select,summary{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.skip-link{position:absolute;z-index:10;top:8px;left:8px;transform:translateY(-150%);padding:12px 16px;background:#fff;color:#111;border-radius:8px}
+.skip-link:focus{transform:translateY(0)}
+.page-shell{min-height:0!important}
+.hero{min-height:0!important}
+.nav{padding-inline:clamp(16px,4vw,48px)!important}
+.nav-menu{display:none;margin:0}
+.desktop-menu{display:flex;gap:40px;flex-wrap:wrap}
+.desktop-menu a{min-height:44px;display:inline-flex;align-items:center}
+.nav-menu>summary{display:none;cursor:pointer}
+.nav-menu a{min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.ghost{min-height:44px;display:flex;align-items:center;justify-content:center}
+.wrap{width:100%;padding-inline:clamp(16px,3vw,24px)}
+.spec{min-width:0}
+.service-grid,.review-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
+.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.result-grid>div{min-width:0}
+.review-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
+.dif{min-width:0}
+.fld{min-height:48px;font-size:1rem}
+.fld::placeholder{color:#c7c7c7;opacity:1}
+.fld option{background:#161616;color:#fff}
+.hero .eye{color:#fff!important}
+.hero-copy>picture{display:block}
+.hero-copy>picture+.btn{margin-top:58px}
+.short-hero-break{display:none}
+@media(max-width:767px){
+  .hero{border-radius:0 0 18% 18% / 0 0 42px 42px!important;padding:20px 0 36px!important}
+  .nav{gap:12px!important;padding-inline:16px!important}
+  .nav>a:first-child img{height:44px!important}
+  .nav>.btn{padding-inline:16px!important}
+  .desktop-menu{display:none}
+  .nav-menu{display:block}
+  .nav-menu{order:3;flex:0 0 100%;width:100%;padding-top:4px}
+  .nav-menu>summary{min-height:44px;display:flex;align-items:center;width:max-content;padding:0 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font:700 12px 'Orbitron',sans-serif;letter-spacing:.08em}
+  .nav-menu>summary::before{content:"+";font:700 20px 'Outfit',sans-serif;margin-right:8px}
+  .nav-menu[open]>summary::before{content:"−"}
+  .nav-menu>nav{display:none!important;flex-direction:column;gap:0!important;margin-top:8px;padding:8px 12px;background:rgba(70,0,0,.32);border:1px solid rgba(255,255,255,.16);border-radius:14px}
+  .nav-menu[open]>nav{display:flex!important}
+  .nav-menu a{width:100%;padding:0 8px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .nav-menu a:last-child{border-bottom:0}
+  .hero-copy{margin-top:32px!important;padding-inline:16px!important}
+  .hero h1{font-size:clamp(2.25rem,10vw,3.8rem)!important}
+  .hero-car{width:min(100%,560px)!important;margin-top:60px!important}
+  .hero-copy>picture+.btn{margin-top:58px}
+  .spec-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:0 12px 32px!important}
+  .spec{padding:24px 6px 16px!important;font-size:clamp(8px,2.4vw,11px)!important;border-left:1px solid #333}
+  .spec i{font-size:18px!important}
+  .wrap{padding-inline:16px}
+  .sec{font-size:clamp(1.2rem,5vw,1.625rem)!important;line-height:1.2}
+  .service-heading{align-items:flex-start!important}
+  .service-heading .tab{min-height:44px;display:inline-flex;align-items:center}
+  .service-grid,.review-grid{grid-template-columns:1fr!important;gap:12px!important;margin-top:24px!important}
+  .card{padding:20px 20px 22px}
+  .card h3[style]{margin-top:18px!important}
+  .dif-grid{grid-template-columns:1fr!important;margin-top:24px!important}
+  .dif{padding:22px 18px!important}
+  .results{margin-top:64px!important}
+  .result-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .result-photo{min-height:clamp(260px,80vw,380px)!important}
+  .booking-panel{padding:24px 18px!important;border-radius:22px!important}
+  .booking-panel form>.btn{width:100%}
+  .wrap[style*="margin-top:100px"]{margin-top:64px!important}
+  .brand-list{justify-content:center!important;gap:16px 24px!important;padding-block:32px!important}
+  .cta-panel{padding:40px 18px!important}
+  .footer-main{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}
+  .footer-main>div:first-child{grid-column:1/-1}
+  footer .wrap,footer{padding-bottom:28px!important}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .nav{gap:14px!important}
+  .desktop-menu{gap:clamp(12px,2vw,24px)!important}
+  .nav a{font-size:11px}
+  .hero{min-height:680px!important;padding-top:24px!important}
+  .hero-copy{margin-top:44px!important}
+  .service-grid,.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1024px) and (max-width:1439px){
+  .service-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .review-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1440px){
+  .wrap{max-width:1200px}
+}
+@media(min-width:1024px) and (max-height:900px){
+  .hero{min-height:100vh!important;min-height:100svh!important;padding:clamp(12px,2vh,22px) 0 16px!important}
+  .hero-copy{margin-top:clamp(8px,1.4vh,14px)!important}
+  .hero .eye{margin-bottom:clamp(6px,1vh,10px)!important}
+  .hero h1{max-width:900px;margin-inline:auto!important;font-size:clamp(50px,10vh,76px)!important;line-height:.98!important}
+  .hero h1 .short-hero-break{display:block}
+  .hero-car{width:auto!important;height:clamp(190px,40vh,250px)!important;max-width:min(76%,680px)!important;margin-top:clamp(46px,7.8vh,52px)!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))!important}
+  .hero-copy>picture+.btn{margin-top:clamp(54px,5vh,60px)}
+}
+@media(max-width:359px){
+  .footer-main{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero-copy>*{animation:none!important}
+  .hero-car{animation:none!important}
+  .motion-ready .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+</helmet>
+<a class="skip-link" href="#servicos">Pular para o conteúdo principal</a>
+<div class="page-shell" style="min-height:3300px;background:#1b1b1b;overflow:hidden">
+<div style="background:#262626">
+<section class="hero" style="position:relative;background:radial-gradient(ellipse at 50% 35%,#e0231c 0%,#a30d0c 55%,#6d0508 100%);border-radius:0 0 50% 50% / 0 0 150px 150px;padding:34px 0 0;min-height:760px;box-sizing:border-box;box-shadow:0 12px 40px rgba(216,20,15,.35)">
+<header class="nav" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 48px">
+<a href="#" aria-label="PSI Autocenter" style="display:block"><picture><source srcset="./assets/19ab42e6f3cd4d6920b4ae8d4ef72337.webp" type="image/webp"><img src="./assets/19ab42e6f3cd4d6920b4ae8d4ef72337.png" alt="PSI Autocenter" decoding="async" style="display:block;height:54px;width:auto"></picture></a>
+<nav class="desktop-menu" aria-label="Navegação principal"><a href="#servicos">SERVIÇOS</a><a href="#diferenciais">DIFERENCIAIS</a><a href="#resultados">RESULTADOS</a><a href="#avaliacoes">AVALIAÇÕES</a></nav>
+<details class="nav-menu"><summary>MENU</summary><nav aria-label="Navegação principal"><a href="#servicos">SERVIÇOS</a><a href="#diferenciais">DIFERENCIAIS</a><a href="#resultados">RESULTADOS</a><a href="#avaliacoes">AVALIAÇÕES</a></nav></details>
+<a href="#agendar" class="btn" style="background:#fff;color:#111">AGENDAR</a>
+</header>
+<div class="hero-copy" style="max-width:960px;margin:56px auto 0;padding:0 24px;text-align:center;position:relative">
+<h1 class="hd" style="margin:0;font-size:clamp(34px,7vw,96px);font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff,#c8c8c8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em">Seu carro em<br class="short-hero-break"> boas mãos</h1>
+<picture><source srcset="./assets/eb33103e9ec17541502ee798b99b4164.webp" type="image/webp"><img class="hero-car" src="./assets/eb33103e9ec17541502ee798b99b4164.png" alt="Hatch vermelho visto de cima" fetchpriority="high" decoding="async" style="display:block;margin:70px auto 0;width:min(86%,720px);height:auto;filter:drop-shadow(0 28px 28px rgba(0,0,0,.45))"></picture>
+<a href="#agendar" class="btn" style="background:#fff;color:#111">Agendar serviço →</a>
+</div>
+</section>
+<div class="spec-list" style="display:flex;flex-wrap:wrap;max-width:900px;margin:0 auto;padding-bottom:70px"><div class="spec"><i>01</i><span>ATENDIMENTO ÁGIL</span></div><div class="spec on"><i>02</i><span>PREÇO JUSTO</span></div><div class="spec"><i>03</i><span>QUALIDADE GARANTIDA</span></div></div>
+</div>
+<section id="servicos" class="wrap" style="margin-top:72px">
+<p class="eye" style="margin-bottom:10px">O que fazemos</p>
+<div class="service-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h2 class="sec hd"><b>Nossos serviços</b></h2><a href="#" class="tab on">Ver todos os serviços →</a></div>
+<div class="grid3 service-grid" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:40px"><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Troca de óleo</h3><p style="font-size:12.5px;min-height:54px">Óleo de qualidade para proteger o motor e prolongar sua vida útil.</p><a href="#" class="ghost">Saiba mais →</a></article><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Sistema de freios</h3><p style="font-size:12.5px;min-height:54px">Pastilhas, discos e revisão completa para frear com segurança.</p><a href="#" class="ghost">Saiba mais →</a></article><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Suspensão e geometria</h3><p style="font-size:12.5px;min-height:54px">Alinhamento e ajustes para mais estabilidade e conforto ao dirigir.</p><a href="#" class="ghost">Saiba mais →</a></article><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Pneus e balanceamento</h3><p style="font-size:12.5px;min-height:54px">Troca de pneus nacionais e importados, em até 12x.</p><a href="#" class="ghost">Saiba mais →</a></article></div>
+</section>
+<div aria-hidden="true" style="margin:80px 0;height:14px;background:repeating-linear-gradient(90deg,#4a4a4a 0 1px,transparent 1px 20px);border-bottom:1px solid #3a3a3a"></div>
+<section id="diferenciais" class="wrap">
+<h2 class="sec hd"><b>Por que escolher a PSI?</b></h2>
+<div class="dif-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px;border-top:1px solid #262626;border-bottom:1px solid #262626"><div class="dif"><b>Profissionais qualificados</b><span>Equipe treinada e experiente.</span></div><div class="dif"><b>Peças de qualidade</b><span>Desempenho e durabilidade.</span></div><div class="dif"><b>Preço transparente</b><span>Sem surpresas. Honesto e justo.</span></div><div class="dif"><b>Serviço rápido e confiável</b><span>Atendimento no prazo, com confiança.</span></div></div>
+</section>
+<section id="resultados" class="wrap results" style="margin-top:100px">
+<div class="result-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
+<div class="ph result-photo" style="min-height:420px;position:relative;overflow:hidden;align-items:flex-end;justify-content:flex-start;padding:28px;box-sizing:border-box;text-align:left;color:#fff;border-radius:20px"><picture><source srcset="./assets/f1d4d2bef267af4d00bd34c996ab6e54.webp" type="image/webp"><img loading="lazy" decoding="async" src="./assets/f1d4d2bef267af4d00bd34c996ab6e54.jpg" alt="Disco de freio antes (enferrujado) e depois (novo, com pinça vermelha)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></picture><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,10,10,.88) 100%)"></div><div style="position:relative"><h2 class="hd" style="margin:0 0 10px;font-size:20px;font-weight:900;letter-spacing:.04em">Antes e depois</h2><p style="margin:0;font-size:13px;line-height:1.5;max-width:290px;letter-spacing:0">Resultado real. Aparência de novo e mais segurança para a sua direção.</p></div></div>
+<div id="agendar" class="booking-panel" style="border:2px solid #3b3b3b;border-radius:30px;background:#202020;padding:36px 32px;box-sizing:border-box"><h2 class="hd" style="margin:0 0 22px;font-size:20px;font-weight:900">Agende seu atendimento</h2><form id="booking-form" action="https://wa.me/5551981096962" method="get" target="_blank" rel="noopener" aria-label="Solicitar agendamento pelo WhatsApp"><input id="whatsapp-message" type="hidden" name="text"><input class="fld" id="booking-name" aria-label="Seu nome" placeholder="Seu nome" autocomplete="name" required><input class="fld" id="booking-phone" aria-label="Telefone" placeholder="Telefone" type="tel" autocomplete="tel" required><input class="fld" id="booking-email" aria-label="E-mail" placeholder="E-mail" type="email" autocomplete="email" required><input class="fld" id="booking-vehicle" aria-label="Modelo do carro" placeholder="Modelo do carro" required><label class="field-label" for="booking-service">Serviços</label><select class="fld" id="booking-service" aria-label="Serviços" required><option value="">Selecione o serviço</option><option>Troca de óleo</option><option>Sistema de freios</option><option>Suspensão e geometria</option><option>Pneus e balanceamento</option></select><label class="field-label" for="booking-urgency">Urgência</label><select class="fld" id="booking-urgency" aria-label="Urgência" required><option value="">Selecione a urgência</option><option>Pode aguardar</option><option>Preciso em breve</option><option>Urgente — veículo parado</option></select><button type="submit" class="btn" style="margin-top:10px">Agendar pelo WhatsApp</button></form></div>
+</div>
+</section>
+<section id="avaliacoes" class="wrap" style="margin-top:100px">
+<p class="eye" style="margin-bottom:10px">Avaliações reais</p>
+<h2 class="sec hd"><b>O que nossos clientes dizem</b></h2>
+<div class="grid3 review-grid" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px"><article class="card"><div class="stars" role="img" aria-label="5 estrelas" style="margin-top:28px">★★★★★</div><p style="font-size:13px;line-height:1.6;min-height:110px">Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.</p><h3 style="margin:0">Gyan Lucas</h3></article><article class="card"><div class="stars" role="img" aria-label="5 estrelas" style="margin-top:28px">★★★★★</div><p style="font-size:13px;line-height:1.6;min-height:110px">Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.</p><h3 style="margin:0">Gisele Korol</h3></article><article class="card"><div class="stars" role="img" aria-label="5 estrelas" style="margin-top:28px">★★★★★</div><p style="font-size:13px;line-height:1.6;min-height:110px">Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.</p><h3 style="margin:0">Rogerio Alencastro</h3></article></div>
+</section>
+<div aria-hidden="true" style="margin:90px 0 0;height:14px;background:repeating-linear-gradient(90deg,#4a4a4a 0 1px,transparent 1px 20px);border-bottom:1px solid #3a3a3a"></div>
+<div class="wrap brand-list" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 30px;padding:44px 24px"><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Fiat</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Chevrolet</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Volkswagen</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Ford</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Honda</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Toyota</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Hyundai</span></div>
+<section class="wrap" style="margin-top:40px"><div class="cta-panel" style="border:2px solid #3b3b3b;border-radius:30px;background:#202020;padding:64px 30px;text-align:center"><h2 class="hd" style="margin:0 0 28px;font-size:clamp(22px,3.4vw,34px);font-weight:900">Seu carro sempre em boas mãos.</h2><a href="#agendar" class="btn">Agendar serviço →</a></div></section>
+<footer class="wrap" style="margin-top:90px;padding-bottom:40px">
+<div class="footer-main" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;padding-bottom:50px" class="fl">
+<div class="hd" style="font-size:15px;font-weight:900;letter-spacing:.2em">PSI AUTOCENTER</div>
+<div><a href="#">Av. Juca Batista, 4675</a><a href="#">Hípica · Porto Alegre/RS</a></div>
+<div><a href="https://wa.me/5551981096962" target="_blank" rel="noopener noreferrer" aria-label="Fale com a PSI Autocenter pelo WhatsApp">WhatsApp (51) 98109-6962</a><a href="#">@psiautocenter</a></div>
+<div><a href="#">Seg a sex: 8h–12h e 13h–18h</a><a href="#">Sáb: 9h–12h</a></div>
+</div>
+<div style="border-top:1px solid #333;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><span style="font-size:11px;color:#bdbdbd">© 2026 PSI Autocenter. Todos os direitos reservados.</span><span style="font-size:11px;color:#bdbdbd;letter-spacing:.08em">DESENVOLVIDO POR INNOVELIX</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script>
+window.addEventListener('load', () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('#servicos .card, #diferenciais .dif, .result-photo, .booking-panel, #avaliacoes .card, .cta-panel');
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
+  targets.forEach(target => {
+    target.classList.add('reveal');
+    observer.observe(target);
+  });
+  document.documentElement.classList.add('motion-ready');
+});
+</script>
+<script>
+document.addEventListener('submit', event => {
+  const bookingForm = event.target;
+  if (!(bookingForm instanceof HTMLFormElement) || bookingForm.id !== 'booking-form') return;
+  const messageField = bookingForm.querySelector('#whatsapp-message');
+  if (!(messageField instanceof HTMLInputElement)) {
+    console.error('Unable to initialize the WhatsApp booking form.');
+    return;
+  }
+  const valueOf = id => {
+    const field = bookingForm.querySelector(`#${id}`);
+    if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement)) {
+      throw new Error(`Missing WhatsApp form field: ${id}`);
+    }
+    return field.value.trim();
+  };
+  const name = valueOf('booking-name');
+  const phone = valueOf('booking-phone');
+  const email = valueOf('booking-email');
+  const vehicle = valueOf('booking-vehicle');
+  const service = valueOf('booking-service');
+  const urgency = valueOf('booking-urgency');
+  const lines = [
+    'Olá! Gostaria de agendar um atendimento na PSI Autocenter.',
+    `Nome: ${name}`,
+    `Telefone para retorno: ${phone}`,
+    email ? `E-mail: ${email}` : '',
+    vehicle ? `Veículo: ${vehicle}` : '',
+    service ? `Serviço: ${service}` : '',
+    `Urgência: ${urgency}`
+  ];
+  messageField.value = lines.filter(Boolean).join('\n');
+});
+</script>
+</body>
+</html>
