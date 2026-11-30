@@ -64,3 +64,12 @@ reference a script puts together while the page runs (for example
 
 Serve the folder (e.g. `python3 -m http.server`) and open `Main.dc.html`;
 some browsers block the scripts over file://.
+
+## Deploying on Vercel
+
+Import the GitHub repository with the project root as the Root Directory,
+select the **Other** framework preset, and leave the Build Command empty. The
+`vercel.json` rewrite serves `Main.dc.html` at `/` without duplicating the
+page or changing asset paths. Security headers are configured there; the
+Content Security Policy is report-only until the inline scripts and styles
+are migrated and its reports have been reviewed.
