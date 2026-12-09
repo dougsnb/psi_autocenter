@@ -14,6 +14,8 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&amp;family=Outfit:wght@300;400;500;600&amp;display=swap">
 <style>
 body{margin:0;background:#1b1b1b;font-family:'Outfit',Arial,sans-serif;color:#fff}
@@ -21,7 +23,7 @@ body{margin:0;background:#1b1b1b;font-family:'Outfit',Arial,sans-serif;color:#ff
 a{color:inherit;text-decoration:none}
 .nav a{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;transition:opacity .2s}
 .nav a:hover{opacity:.7}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 .spec{flex:1;min-width:120px;text-align:center;padding:36px 10px 28px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#5a5a5a;letter-spacing:.06em;border-left:1px solid #333}
 .spec i{display:block;font-style:normal;font-size:20px;margin-bottom:10px;color:#777}
 .spec.on,.spec.on i{color:#fff}
@@ -58,6 +60,67 @@ a{color:inherit;text-decoration:none}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
 .stars{color:#ffb020;letter-spacing:.15em;font-size:14px;margin-bottom:12px}
+.spotlight-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #383838!important;
+  border-radius:16px!important;
+  background:#202020!important;
+  clip-path:none!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+  transition:transform .25s,border-color .3s,box-shadow .3s
+}
+.spotlight-card::before{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  content:"";
+  background:radial-gradient(240px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(216,20,15,.30),rgba(174,24,24,.14) 48%,transparent 78%);
+  opacity:0;
+  transition:opacity .4s;
+  pointer-events:none
+}
+.spotlight-card:hover,.spotlight-card:focus-within{border-color:rgba(216,20,15,.7)!important;box-shadow:0 16px 38px rgba(0,0,0,.32)}
+.spotlight-card:hover::before,.spotlight-card:focus-within::before{opacity:1}
+.spotlight-card>*{position:relative;z-index:1}
+.spotlight-icon{
+  width:68px;
+  height:68px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  margin-bottom:18px;
+  border:1px solid rgba(216,20,15,.42);
+  border-radius:50%;
+  background:rgba(216,20,15,.09);
+  color:#ff7068;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.08em
+}
+.service-grid .spotlight-card{min-height:360px;align-items:center;justify-content:center;text-align:center;padding:26px}
+.service-grid .spotlight-card h3{margin:0 0 10px!important;font-family:'Outfit',Arial,sans-serif!important;font-size:19px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.service-grid .spotlight-card p{min-height:0!important;margin:0 0 18px!important;color:#c2c2c2!important;font-size:14px!important;line-height:1.6!important}
+.service-grid .spotlight-card .ghost{width:100%;max-width:210px;margin-top:auto;border-color:#5a5a5a;color:#ededed;font-size:13px}
+.service-grid .spotlight-card .ghost:hover{border-color:#d8140f;background:rgba(216,20,15,.12);color:#fff}
+.dif-grid{gap:16px;border:0!important}
+.dif.spotlight-card{display:flex;min-height:250px;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;border-left:1px solid #383838!important;text-align:center}
+.dif.spotlight-card:first-child{border-left:1px solid #383838!important}
+.dif.spotlight-card:hover{background:#202020!important}
+.dif.spotlight-card b{margin:0 0 10px;font-family:'Outfit',Arial,sans-serif;font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+.dif.spotlight-card>span:not(.spotlight-icon){font-size:14px;line-height:1.6;color:#c2c2c2}
+@media(prefers-reduced-motion:reduce){
+  .spotlight-card,.spotlight-card::before{transition:none}
+}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1024px;margin:32px auto 0}
+.testimonial-card{min-width:0;min-height:206px;padding:22px;background:#202020;border:1px solid #383838;border-top:2px solid #d8140f;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
+.testimonial-card:hover{transform:translateY(-3px);border-color:#5a3434;box-shadow:0 14px 30px rgba(0,0,0,.26)}
+.testimonial-heading{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%;background:#343434;color:#fff;border:1px solid #555;font-size:14px;font-weight:600}
+.testimonial-name{margin:0;color:#fff;font-size:14px;font-weight:600}
+.testimonial-stars{margin:2px 0 0;color:#ffb020;font-size:13px;letter-spacing:2px}
+.testimonial-quote{margin:18px 0 0;color:#d0d0d0;font-size:14px;line-height:1.6}
 
 @keyframes rise-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes car-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -81,6 +144,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .skip-link:focus{transform:translateY(0)}
 .page-shell{min-height:0!important}
 .hero{min-height:0!important}
+.hero-tech-heading{
+  position:relative;
+  width:100%;
+  height:2.1em;
+  margin:0;
+  overflow:visible;
+  color:#fff;
+  font-family:'Orbitron','Outfit',Arial,sans-serif;
+  font-size:clamp(18px,3.5vw,52px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:.01em;
+  text-transform:none;
+  touch-action:pan-y;
+  user-select:none
+}
+.hero-tech-fallback{display:block;color:#fff;background:linear-gradient(180deg,#fff,#c8c8c8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-tech-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .2s}
+.hero-tech-heading.is-rendered .hero-tech-fallback{visibility:hidden}
+.hero-tech-heading.is-rendered .hero-tech-canvas{opacity:1}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .nav{padding-inline:clamp(16px,4vw,48px)!important}
 .nav-menu{display:none;margin:0}
 .desktop-menu{display:flex;gap:40px;flex-wrap:wrap}
@@ -145,6 +229,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .footer-main{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}
   .footer-main>div:first-child{grid-column:1/-1}
   footer .wrap,footer{padding-bottom:28px!important}
+  .ticket-footer{flex-direction:column;align-items:stretch;gap:12px}
+  .ticket-submit{width:100%}
 }
 @media(min-width:768px) and (max-width:1023px){
   .nav{gap:14px!important}
@@ -153,6 +239,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .hero{min-height:680px!important;padding-top:24px!important}
   .hero-copy{margin-top:44px!important}
   .service-grid,.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1024px) and (max-width:1439px){
@@ -180,21 +268,119 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .hero-car{animation:none!important}
   .motion-ready .reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
+.site-footer{width:100%;padding:64px 24px 40px!important;background:#1b1b1b!important;color:#d0d0d0!important;font-family:'Poppins','Outfit',Arial,sans-serif!important;text-align:center}
+.site-footer *{font-family:'Poppins','Outfit',Arial,sans-serif!important}
+.footer-nav,.footer-social{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.footer-nav{gap:16px 32px}
+.footer-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:500;color:#d0d0d0!important;transition:color .2s}
+.footer-nav a:hover{color:#d8140f!important}
+.footer-social{gap:16px;margin-top:24px;color:#d8140f}
+.footer-social a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #444;border-radius:50%;transition:transform .25s,border-color .25s,background .25s}
+.footer-social a:hover{transform:translateY(-3px);border-color:#d8140f;background:#232323}
+.footer-copy{max-width:1024px;margin:32px auto 0;padding-top:24px;border-top:1px solid #333;font-size:12px;line-height:1.6;color:#bdbdbd}
+.footer-copy a{color:#d0d0d0!important;transition:color .2s}
+.footer-copy a:hover{color:#d8140f!important}
+@media(max-width:767px){
+  .site-footer{padding:48px 16px 32px!important}
+  .footer-nav{gap:4px 20px}
+  .footer-nav a{font-size:13px}
+}
+.results-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;max-width:1024px;margin:0 auto 64px;padding:0;list-style:none}
+.gallery-card{min-width:0;overflow:hidden;border:1px solid #393939;border-radius:16px;background:#202020;aspect-ratio:4/3}
+.gallery-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s}
+.gallery-card:hover img{transform:scale(1.025);filter:brightness(1.06)}
+.contact-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(32px,6vw,80px);
+  margin-top:64px;
+  padding:clamp(28px,5vw,56px);
+  border:1px solid #343434;
+  border-radius:24px;
+  background:#171717;
+  font-family:'Geist','Outfit',Arial,sans-serif
+}
+.contact-layout *{font-family:'Geist','Outfit',Arial,sans-serif}
+.contact-eyebrow{margin:0 0 12px;color:#ff8a84;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.contact-copy h2{max-width:440px;margin:0 0 16px;color:#fff;font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.12;letter-spacing:-.03em}
+.contact-intro{max-width:430px;margin:0;color:#a1a1aa;font-size:16px;line-height:1.65}
+.contact-details{display:grid;gap:18px;margin-top:30px}
+.contact-detail{display:flex;align-items:flex-start;gap:14px;color:#d0d0d0;font-size:14px;line-height:1.55}
+.contact-detail-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid #383838;border-radius:12px;color:#d8140f}
+.contact-detail strong{display:block;margin-bottom:2px;color:#fff;font-size:14px;font-weight:500}
+.contact-detail a{color:#d0d0d0;transition:color .2s}
+.contact-detail a:hover{color:#fff;text-decoration:underline}
+.booking-panel{min-width:0;border:1px solid #383838!important;border-radius:18px!important;background:#1b1b1b!important;padding:clamp(22px,3vw,32px)!important}
+.booking-panel h2{margin:0 0 24px!important;color:#fff;font-family:'Geist','Outfit',Arial,sans-serif!important;font-size:18px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.booking-ticket{position:relative;overflow:hidden;margin-bottom:20px;border:1px solid #454545;border-radius:14px;background:#f2f0e9;color:#171717;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.booking-ticket::before,.booking-ticket::after{content:"";position:absolute;z-index:2;top:72px;width:18px;height:18px;border-radius:50%;background:#1b1b1b}
+.booking-ticket::before{left:-9px}
+.booking-ticket::after{right:-9px}
+.ticket-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px 12px;border-bottom:1px dashed #a7a398}
+.ticket-brand{display:flex;flex-direction:column;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ticket-brand strong{font-size:16px;letter-spacing:.04em}
+.ticket-number{text-align:right;color:#77716a;font-size:10px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.ticket-number b{display:block;color:#d8140f;font-size:13px;letter-spacing:.04em}
+.ticket-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:16px 18px 18px}
+.ticket-line{min-width:0;border-bottom:1px solid #d0ccc2;padding:7px 0}
+.ticket-line.full{grid-column:1/-1}
+.ticket-line span{display:block;margin-bottom:2px;color:#77716a;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ticket-line strong{display:block;overflow:hidden;color:#171717;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.ticket-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px dashed #a7a398;color:#77716a;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ticket-footer b{color:#d8140f}
+.ticket-field{min-width:0;border-bottom:1px solid #d0ccc2;padding:7px 0}
+.ticket-field.full{grid-column:1/-1}
+.ticket-field label{display:block;margin-bottom:3px;color:#4d4a45;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ticket-field input,.ticket-field select,.ticket-field textarea{width:100%;min-height:44px;border:0;border-radius:0;background:transparent;padding:5px 0;color:#111111;font:600 16px/1.4 'Geist','Outfit',Arial,sans-serif}
+.ticket-field input::placeholder,.ticket-field textarea::placeholder{color:#77736c;font-weight:600}
+.ticket-field input:focus-visible,.ticket-field select:focus-visible,.ticket-field textarea:focus-visible{outline:2px solid #d8140f;outline-offset:2px}
+.ticket-field select{cursor:pointer;color-scheme:light;background-color:#f2f0e9}
+.ticket-field select option{background:#f2f0e9;color:#111}
+.ticket-field textarea{min-height:50px;resize:vertical;line-height:1.45}
+.ticket-submit{min-height:44px;border:0;border-radius:999px;background:#d8140f!important;padding:10px 16px!important;color:#fff!important;font:700 12px 'Geist','Outfit',Arial,sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase!important;cursor:pointer}
+.ticket-submit:hover{background:#ed2018!important}
+.booking-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact-field{min-width:0}
+.contact-field.full{grid-column:1/-1}
+.contact-field .field-label{margin-bottom:8px;color:#a1a1aa;font-size:12px;font-weight:500}
+.contact-field .fld{margin:0;border-color:#343434!important;border-radius:9px!important;background:#101010!important;padding:12px 14px!important;font-family:'Geist','Outfit',Arial,sans-serif!important;font-size:14px!important;transition:border-color .2s}
+.contact-field .fld:focus{border-color:#777!important}
+.contact-field textarea.fld{min-height:112px;resize:vertical}
+.booking-panel .contact-submit{width:100%;min-height:48px;margin:0!important;border-radius:9px!important;background:#d8140f!important;font-family:'Geist','Outfit',Arial,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+.booking-panel .contact-submit:hover{background:#e2201a!important}
+@media(max-width:767px){
+  .results-gallery{grid-template-columns:1fr;gap:14px;margin-bottom:48px}
+  .review-grid{grid-template-columns:1fr!important}
+  .gallery-card{aspect-ratio:4/3}
+  .contact-layout{grid-template-columns:1fr;gap:32px;margin-top:40px;padding:28px 20px}
+  .contact-copy h2,.contact-intro{max-width:none;text-align:center}
+  .contact-eyebrow{text-align:center}
+  .contact-details{max-width:420px;margin:28px auto 0}
+  .booking-fields{grid-template-columns:1fr;gap:14px}
+  .contact-field.full{grid-column:auto}
+  .ticket-body{grid-template-columns:1fr}
+  .ticket-field.full{grid-column:auto}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .results-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </helmet>
-<a class="skip-link" href="#servicos">Pular para o conteúdo principal</a>
-<div class="page-shell" style="min-height:3300px;background:#1b1b1b;overflow:hidden">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+<div id="inicio" class="page-shell" style="min-height:3300px;background:#1b1b1b;overflow:hidden">
+<main id="conteudo">
 <div style="background:#262626">
 <section class="hero" style="position:relative;background:radial-gradient(ellipse at 50% 35%,#e0231c 0%,#a30d0c 55%,#6d0508 100%);border-radius:0 0 50% 50% / 0 0 150px 150px;padding:34px 0 0;min-height:760px;box-sizing:border-box;box-shadow:0 12px 40px rgba(216,20,15,.35)">
 <header class="nav" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 48px">
-<a href="#" aria-label="PSI Autocenter" style="display:block"><picture><source srcset="./assets/19ab42e6f3cd4d6920b4ae8d4ef72337.webp" type="image/webp"><img src="./assets/19ab42e6f3cd4d6920b4ae8d4ef72337.png" alt="PSI Autocenter" decoding="async" style="display:block;height:54px;width:auto"></picture></a>
+<a href="#inicio" aria-label="PSI Autocenter — início" style="display:block"><picture><source srcset="./assets/19ab42e6f3cd4d6920b4ae8d4ef72337.webp" type="image/webp"><img src="./assets/19ab42e6f3cd4d6920b4ae8d4ef72337.png" alt="PSI Autocenter" decoding="async" style="display:block;height:54px;width:auto"></picture></a>
 <nav class="desktop-menu" aria-label="Navegação principal"><a href="#servicos">SERVIÇOS</a><a href="#diferenciais">DIFERENCIAIS</a><a href="#resultados">RESULTADOS</a><a href="#avaliacoes">AVALIAÇÕES</a></nav>
 <details class="nav-menu"><summary>MENU</summary><nav aria-label="Navegação principal"><a href="#servicos">SERVIÇOS</a><a href="#diferenciais">DIFERENCIAIS</a><a href="#resultados">RESULTADOS</a><a href="#avaliacoes">AVALIAÇÕES</a></nav></details>
 <a href="#agendar" class="btn" style="background:#fff;color:#111">AGENDAR</a>
 </header>
 <div class="hero-copy" style="max-width:960px;margin:56px auto 0;padding:0 24px;text-align:center;position:relative">
-<h1 class="hd" style="margin:0;font-size:clamp(34px,7vw,96px);font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff,#c8c8c8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em">Seu carro em<br class="short-hero-break"> boas mãos</h1>
-<picture><source srcset="./assets/eb33103e9ec17541502ee798b99b4164.webp" type="image/webp"><img class="hero-car" src="./assets/eb33103e9ec17541502ee798b99b4164.png" alt="Hatch vermelho visto de cima" fetchpriority="high" decoding="async" style="display:block;margin:70px auto 0;width:min(86%,720px);height:auto;filter:drop-shadow(0 28px 28px rgba(0,0,0,.45))"></picture>
+<h1 class="hd hero-tech-heading" aria-label="Cada detalhe do seu carro, com o cuidado que ele merece."><span class="visually-hidden">Cada detalhe do seu carro, com o cuidado que ele merece.</span><span class="hero-tech-fallback" aria-hidden="true">Cada detalhe do seu carro,<br>com o cuidado que ele merece.</span><canvas class="hero-tech-canvas" aria-hidden="true"></canvas></h1>
+<picture><source srcset="./assets/eb33103e9ec17541502ee798b99b4164.webp" type="image/webp"><img class="hero-car" src="./assets/eb33103e9ec17541502ee798b99b4164.png" alt="Hatch vermelho visto de cima" fetchpriority="high" decoding="async" style="display:block;margin:58px auto 0;width:min(92%,780px);height:auto;filter:drop-shadow(0 28px 28px rgba(0,0,0,.45))"></picture>
 <a href="#agendar" class="btn" style="background:#fff;color:#111">Agendar serviço →</a>
 </div>
 </section>
@@ -202,36 +388,89 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 </div>
 <section id="servicos" class="wrap" style="margin-top:72px">
 <p class="eye" style="margin-bottom:10px">O que fazemos</p>
-<div class="service-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h2 class="sec hd"><b>Nossos serviços</b></h2><a href="#" class="tab on">Ver todos os serviços →</a></div>
-<div class="grid3 service-grid" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:40px"><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Troca de óleo</h3><p style="font-size:12.5px;min-height:54px">Óleo de qualidade para proteger o motor e prolongar sua vida útil.</p><a href="#" class="ghost">Saiba mais →</a></article><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Sistema de freios</h3><p style="font-size:12.5px;min-height:54px">Pastilhas, discos e revisão completa para frear com segurança.</p><a href="#" class="ghost">Saiba mais →</a></article><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Suspensão e geometria</h3><p style="font-size:12.5px;min-height:54px">Alinhamento e ajustes para mais estabilidade e conforto ao dirigir.</p><a href="#" class="ghost">Saiba mais →</a></article><article class="card"><h3 style="font-size:14px;margin:30px 0 12px">Pneus e balanceamento</h3><p style="font-size:12.5px;min-height:54px">Troca de pneus nacionais e importados, em até 12x.</p><a href="#" class="ghost">Saiba mais →</a></article></div>
+<div class="service-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h2 class="sec hd"><b>Nossos serviços</b></h2><a href="#agendar" class="tab on">Solicitar atendimento →</a></div>
+<div class="grid3 service-grid" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:40px"><article class="card spotlight-card"><span class="spotlight-icon" aria-hidden="true">01</span><h3>Troca de óleo</h3><p>Óleo de qualidade para proteger o motor e prolongar sua vida útil.</p><a href="#agendar" class="ghost">Agendar serviço →</a></article><article class="card spotlight-card"><span class="spotlight-icon" aria-hidden="true">02</span><h3>Sistema de freios</h3><p>Pastilhas, discos e revisão completa para frear com segurança.</p><a href="#agendar" class="ghost">Agendar serviço →</a></article><article class="card spotlight-card"><span class="spotlight-icon" aria-hidden="true">03</span><h3>Suspensão e geometria</h3><p>Alinhamento e ajustes para mais estabilidade e conforto ao dirigir.</p><a href="#agendar" class="ghost">Agendar serviço →</a></article><article class="card spotlight-card"><span class="spotlight-icon" aria-hidden="true">04</span><h3>Pneus e balanceamento</h3><p>Troca de pneus nacionais e importados, em até 12x.</p><a href="#agendar" class="ghost">Agendar serviço →</a></article></div>
 </section>
 <div aria-hidden="true" style="margin:80px 0;height:14px;background:repeating-linear-gradient(90deg,#4a4a4a 0 1px,transparent 1px 20px);border-bottom:1px solid #3a3a3a"></div>
 <section id="diferenciais" class="wrap">
 <h2 class="sec hd"><b>Por que escolher a PSI?</b></h2>
-<div class="dif-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px;border-top:1px solid #262626;border-bottom:1px solid #262626"><div class="dif"><b>Profissionais qualificados</b><span>Equipe treinada e experiente.</span></div><div class="dif"><b>Peças de qualidade</b><span>Desempenho e durabilidade.</span></div><div class="dif"><b>Preço transparente</b><span>Sem surpresas. Honesto e justo.</span></div><div class="dif"><b>Serviço rápido e confiável</b><span>Atendimento no prazo, com confiança.</span></div></div>
+<div class="dif-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px"><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">01</span><b>Profissionais qualificados</b><span>Equipe treinada e experiente.</span></div><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">02</span><b>Peças de qualidade</b><span>Desempenho e durabilidade.</span></div><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">03</span><b>Preço transparente</b><span>Sem surpresas. Honesto e justo.</span></div><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">04</span><b>Serviço rápido e confiável</b><span>Atendimento no prazo, com confiança.</span></div></div>
 </section>
-<section id="resultados" class="wrap results" style="margin-top:100px">
-<div class="result-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
-<div class="ph result-photo" style="min-height:420px;position:relative;overflow:hidden;align-items:flex-end;justify-content:flex-start;padding:28px;box-sizing:border-box;text-align:left;color:#fff;border-radius:20px"><picture><source srcset="./assets/f1d4d2bef267af4d00bd34c996ab6e54.webp" type="image/webp"><img loading="lazy" decoding="async" src="./assets/f1d4d2bef267af4d00bd34c996ab6e54.jpg" alt="Disco de freio antes (enferrujado) e depois (novo, com pinça vermelha)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></picture><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,10,10,.88) 100%)"></div><div style="position:relative"><h2 class="hd" style="margin:0 0 10px;font-size:20px;font-weight:900;letter-spacing:.04em">Antes e depois</h2><p style="margin:0;font-size:13px;line-height:1.5;max-width:290px;letter-spacing:0">Resultado real. Aparência de novo e mais segurança para a sua direção.</p></div></div>
-<div id="agendar" class="booking-panel" style="border:2px solid #3b3b3b;border-radius:30px;background:#202020;padding:36px 32px;box-sizing:border-box"><h2 class="hd" style="margin:0 0 22px;font-size:20px;font-weight:900">Agende seu atendimento</h2><form id="booking-form" action="https://wa.me/5551981096962" method="get" target="_blank" rel="noopener" aria-label="Solicitar agendamento pelo WhatsApp"><input id="whatsapp-message" type="hidden" name="text"><input class="fld" id="booking-name" aria-label="Seu nome" placeholder="Seu nome" autocomplete="name" required><input class="fld" id="booking-phone" aria-label="Telefone" placeholder="Telefone" type="tel" autocomplete="tel" required><input class="fld" id="booking-email" aria-label="E-mail" placeholder="E-mail" type="email" autocomplete="email" required><input class="fld" id="booking-vehicle" aria-label="Modelo do carro" placeholder="Modelo do carro" required><label class="field-label" for="booking-service">Serviços</label><select class="fld" id="booking-service" aria-label="Serviços" required><option value="">Selecione o serviço</option><option>Troca de óleo</option><option>Sistema de freios</option><option>Suspensão e geometria</option><option>Pneus e balanceamento</option></select><label class="field-label" for="booking-urgency">Urgência</label><select class="fld" id="booking-urgency" aria-label="Urgência" required><option value="">Selecione a urgência</option><option>Pode aguardar</option><option>Preciso em breve</option><option>Urgente — veículo parado</option></select><button type="submit" class="btn" style="margin-top:10px">Agendar pelo WhatsApp</button></form></div>
+<section id="resultados" class="wrap results" aria-label="Imagens dos serviços realizados" style="margin-top:100px">
+<ul class="results-gallery" aria-label="Imagens dos serviços realizados">
+<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-oil.jpg" alt="Óleo de motor sendo colocado no motor"></li>
+<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-brakes.jpg" alt="Disco de freio em oficina mecânica"></li>
+<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-suspension.jpg" alt="Carro elevado para revisão de suspensão"></li>
+<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-tires.jpg" alt="Pilha de pneus em oficina mecânica"></li>
+</ul>
+</section>
+<section id="agendar" class="contact-layout wrap" aria-labelledby="contact-title">
+<div class="contact-copy">
+<p class="contact-eyebrow">Fale com a gente</p>
+<h2 id="contact-title">Vamos cuidar bem do seu carro?</h2>
+<p class="contact-intro">Conte o que seu carro precisa e nossa equipe entra em contato para ajudar você a encontrar o melhor horário.</p>
+<div class="contact-details">
+<div class="contact-detail"><span class="contact-detail-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>WhatsApp</strong><a href="https://wa.me/5551981096962" target="_blank" rel="noopener noreferrer">(51) 98109-6962</a></div></div>
+<div class="contact-detail"><span class="contact-detail-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg></span><div><strong>Endereço</strong><span>Av. Juca Batista, 4675 · Hípica · Porto Alegre/RS</span></div></div>
+<div class="contact-detail"><span class="contact-detail-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Horário de atendimento</strong><span>Seg a sex: 8h–12h e 13h–18h<br>Sáb: 9h–12h</span></div></div>
+</div>
+</div>
+<div class="booking-panel">
+<h2>Solicite seu atendimento</h2>
+<form id="booking-form" action="https://wa.me/5551981096962" method="get" target="_blank" rel="noopener" aria-label="Solicitar agendamento pelo WhatsApp">
+<input id="whatsapp-message" type="hidden" name="text">
+<div class="booking-ticket" aria-label="Prévia personalizada do atendimento">
+<div class="ticket-head">
+<div class="ticket-brand">PSI <strong>AUTOCENTER</strong></div>
+<div class="ticket-number">Pedido de atendimento<b id="ticket-number">PSI-0001</b></div>
+</div>
+<div class="ticket-body">
+<div class="ticket-field"><label for="booking-name">Cliente</label><input id="booking-name" placeholder="Seu nome" autocomplete="name" required></div>
+<div class="ticket-field"><label for="booking-phone">Telefone</label><input id="booking-phone" placeholder="(51) 99999-9999" type="tel" autocomplete="tel" required></div>
+<div class="ticket-field"><label for="booking-email">E-mail</label><input id="booking-email" placeholder="voce@email.com" type="email" autocomplete="email"></div>
+<div class="ticket-field"><label for="booking-vehicle">Veículo</label><input id="booking-vehicle" placeholder="Modelo do carro" required></div>
+<div class="ticket-field"><label for="booking-service">Serviço solicitado</label><select id="booking-service" required><option value="">Selecione o serviço</option><option>Troca de óleo</option><option>Sistema de freios</option><option>Suspensão e geometria</option><option>Pneus e balanceamento</option></select></div>
+<div class="ticket-field"><label for="booking-urgency">Urgência</label><select id="booking-urgency" required><option value="">Selecione</option><option>Pode aguardar</option><option>Preciso em breve</option><option>Urgente — veículo parado</option></select></div>
+<div class="ticket-field full"><label for="booking-message">Observações <span>(opcional)</span></label><textarea id="booking-message" placeholder="Conte um pouco mais sobre o que seu carro precisa..." rows="2"></textarea></div>
+</div>
+<div class="ticket-footer"><span id="ticket-date">Data a confirmar</span><button type="submit" class="ticket-submit">Enviar pelo WhatsApp</button></div>
+</div>
+</form>
 </div>
 </section>
-<section id="avaliacoes" class="wrap" style="margin-top:100px">
+<section id="avaliacoes" class="wrap" aria-labelledby="reviews-title" style="margin-top:100px">
 <p class="eye" style="margin-bottom:10px">Avaliações reais</p>
-<h2 class="sec hd"><b>O que nossos clientes dizem</b></h2>
-<div class="grid3 review-grid" style="max-width:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px"><article class="card"><div class="stars" role="img" aria-label="5 estrelas" style="margin-top:28px">★★★★★</div><p style="font-size:13px;line-height:1.6;min-height:110px">Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.</p><h3 style="margin:0">Gyan Lucas</h3></article><article class="card"><div class="stars" role="img" aria-label="5 estrelas" style="margin-top:28px">★★★★★</div><p style="font-size:13px;line-height:1.6;min-height:110px">Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.</p><h3 style="margin:0">Gisele Korol</h3></article><article class="card"><div class="stars" role="img" aria-label="5 estrelas" style="margin-top:28px">★★★★★</div><p style="font-size:13px;line-height:1.6;min-height:110px">Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.</p><h3 style="margin:0">Rogerio Alencastro</h3></article></div>
+<h2 id="reviews-title" class="sec hd"><b>O que nossos clientes dizem</b></h2>
+<div class="review-grid">
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar" aria-hidden="true">GL</span><div><h3 class="testimonial-name">Gyan Lucas</h3><div class="testimonial-stars" role="img" aria-label="5 estrelas">★★★★★</div></div></div><p class="testimonial-quote">“Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar" aria-hidden="true">GK</span><div><h3 class="testimonial-name">Gisele Korol</h3><div class="testimonial-stars" role="img" aria-label="5 estrelas">★★★★★</div></div></div><p class="testimonial-quote">“Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar" aria-hidden="true">RA</span><div><h3 class="testimonial-name">Rogerio Alencastro</h3><div class="testimonial-stars" role="img" aria-label="5 estrelas">★★★★★</div></div></div><p class="testimonial-quote">“Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.”</p></article>
+</div>
 </section>
 <div aria-hidden="true" style="margin:90px 0 0;height:14px;background:repeating-linear-gradient(90deg,#4a4a4a 0 1px,transparent 1px 20px);border-bottom:1px solid #3a3a3a"></div>
 <div class="wrap brand-list" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 30px;padding:44px 24px"><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Fiat</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Chevrolet</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Volkswagen</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Ford</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Honda</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Toyota</span><span class="hd" style="font-size:14px;font-weight:700;color:#d0d0d0">Hyundai</span></div>
 <section class="wrap" style="margin-top:40px"><div class="cta-panel" style="border:2px solid #3b3b3b;border-radius:30px;background:#202020;padding:64px 30px;text-align:center"><h2 class="hd" style="margin:0 0 28px;font-size:clamp(22px,3.4vw,34px);font-weight:900">Seu carro sempre em boas mãos.</h2><a href="#agendar" class="btn">Agendar serviço →</a></div></section>
-<footer class="wrap" style="margin-top:90px;padding-bottom:40px">
-<div class="footer-main" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;padding-bottom:50px" class="fl">
-<div class="hd" style="font-size:15px;font-weight:900;letter-spacing:.2em">PSI AUTOCENTER</div>
-<div><a href="#">Av. Juca Batista, 4675</a><a href="#">Hípica · Porto Alegre/RS</a></div>
-<div><a href="https://wa.me/5551981096962" target="_blank" rel="noopener noreferrer" aria-label="Fale com a PSI Autocenter pelo WhatsApp">WhatsApp (51) 98109-6962</a><a href="#">@psiautocenter</a></div>
-<div><a href="#">Seg a sex: 8h–12h e 13h–18h</a><a href="#">Sáb: 9h–12h</a></div>
+</main>
+<footer class="site-footer">
+<nav class="footer-nav" aria-label="Links do rodapé">
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#diferenciais">Diferenciais</a>
+<a href="#avaliacoes">Avaliações</a>
+<a href="#agendar">Contato</a>
+</nav>
+<div class="footer-social" aria-label="Redes sociais">
+<a href="https://wa.me/5551981096962" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da PSI">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-3.8-.9L3 20.2l.9-4.7A8.3 8.3 0 0 1 3 12a8.5 8.5 0 0 1 9-8.5 8.5 8.5 0 0 1 9 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5c.3 3 2.5 5.2 5.5 5.5l1-1.2c.2-.3.6-.4.9-.2l1.3.7c.3.2.5.5.4.9-.2.9-1 1.5-2 1.5-4.5-.2-7.8-3.5-8-8 0-1 .6-1.8 1.5-2 .4-.1.7.1.9.4l.7 1.3c.2.3.1.7-.2.9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<a href="#" aria-label="Instagram da PSI">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+</a>
+<a href="#" aria-label="Facebook da PSI">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
 </div>
-<div style="border-top:1px solid #333;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><span style="font-size:11px;color:#bdbdbd">© 2026 PSI Autocenter. Todos os direitos reservados.</span><span style="font-size:11px;color:#bdbdbd;letter-spacing:.08em">DESENVOLVIDO POR INNOVELIX</span></div>
+<p class="footer-copy">© 2026 PSI Autocenter. Todos os direitos reservados.<br><span>Av. Juca Batista, 4675 · Hípica · Porto Alegre/RS</span><br><span>Seg a sex: 8h–12h e 13h–18h · Sáb: 9h–12h</span><br><a href="#">Desenvolvido por Innovelix</a></p>
 </footer>
 </div>
 </x-dc>
@@ -239,6 +478,135 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 class Component extends DCLogic {
 renderVals() { return {}; }
 }
+</script>
+<script>
+(() => {
+  const mountHeroText = () => {
+    const heading = document.querySelector('.hero-tech-heading');
+    if (!heading || heading.closest('x-dc')) return false;
+    const canvas = heading && heading.querySelector('.hero-tech-canvas');
+    const context = canvas && canvas.getContext('2d');
+    if (!canvas || !context) return false;
+    if (heading.dataset.techTextMounted) return true;
+    heading.dataset.techTextMounted = 'true';
+    const lines = ['Cada detalhe do seu carro,', 'com o cuidado que ele merece.'];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 1;
+    let pointer = null;
+    let frame = 0;
+    let glyphs = [];
+
+    const draw = () => {
+      frame = 0;
+      if (!width || !height) return;
+      const style = getComputedStyle(heading);
+      let fontSize = parseFloat(style.fontSize);
+      context.font = `${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+      const longestLine = lines.reduce((longest, line) => {
+        const measured = context.measureText(line).width;
+        return measured > longest ? measured : longest;
+      }, 0);
+      if (longestLine > width * .92) {
+        fontSize *= (width * .92) / longestLine;
+      }
+      const lineHeight = fontSize * 1.05;
+      const linePositions = lines.map((_, index) => height / 2 + (index - (lines.length - 1) / 2) * lineHeight);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.font = `${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      const fill = context.createLinearGradient(0, 0, 0, height);
+      fill.addColorStop(0, '#ffffff');
+      fill.addColorStop(1, '#c8c8c8');
+      context.fillStyle = fill;
+      glyphs = [];
+      lines.forEach((line, lineIndex) => {
+        const y = linePositions[lineIndex];
+        context.fillText(line, width / 2, y, width);
+        const lineWidth = context.measureText(line).width;
+        let x = (width - lineWidth) / 2;
+        for (const character of line) {
+          const characterWidth = context.measureText(character).width;
+          if (character.trim()) glyphs.push({ character, x, y, width: characterWidth, lineHeight });
+          x += characterWidth;
+        }
+      });
+
+      if (pointer && !reducedMotion) {
+        context.save();
+        context.beginPath();
+        context.arc(pointer.x, pointer.y, 76, 0, Math.PI * 2);
+        context.clip();
+        context.globalCompositeOperation = 'destination-out';
+        lines.forEach((line, index) => context.fillText(line, width / 2, linePositions[index], width));
+        context.globalCompositeOperation = 'source-over';
+        context.strokeStyle = 'rgba(255,255,255,.96)';
+        context.lineWidth = 1.4;
+        context.setLineDash([4, 3]);
+        lines.forEach((line, index) => context.strokeText(line, width / 2, linePositions[index], width));
+        const activeGlyph = glyphs.reduce((nearest, glyph) => {
+          const distance = Math.hypot(glyph.x + glyph.width / 2 - pointer.x, glyph.y - pointer.y);
+          return distance < nearest.distance ? { glyph, distance } : nearest;
+        }, { glyph: null, distance: 76 });
+        if (activeGlyph.glyph) {
+          const glyph = activeGlyph.glyph;
+          const frameX = glyph.x - 4;
+          const frameY = glyph.y - glyph.lineHeight * .63;
+          context.strokeStyle = 'rgba(255,255,255,.72)';
+          context.lineWidth = 1;
+          context.setLineDash([2, 2]);
+          context.strokeRect(frameX, frameY, glyph.width + 8, glyph.lineHeight * 1.2);
+          context.fillStyle = '#ff7068';
+          [[-13, -12], [glyph.width + 8, -8], [-9, glyph.lineHeight + 4], [glyph.width + 5, glyph.lineHeight + 8]].forEach(([x, y]) => {
+            context.fillRect(frameX + x, frameY + y, 3, 3);
+          });
+        }
+        context.restore();
+      }
+      heading.classList.add('is-rendered');
+    };
+
+    const scheduleDraw = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      const bounds = heading.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      width = bounds.width;
+      height = bounds.height;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      scheduleDraw();
+    };
+    const updatePointer = event => {
+      if (event.pointerType === 'touch') return;
+      const bounds = heading.getBoundingClientRect();
+      pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      scheduleDraw();
+    };
+    heading.addEventListener('pointermove', updatePointer, { passive: true });
+    heading.addEventListener('pointerenter', updatePointer, { passive: true });
+    heading.addEventListener('pointerleave', () => {
+      pointer = null;
+      scheduleDraw();
+    }, { passive: true });
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(heading);
+    if (document.fonts) document.fonts.ready.then(resize);
+    resize();
+    return true;
+  };
+  if (!mountHeroText()) {
+    const observer = new MutationObserver(() => {
+      if (mountHeroText()) observer.disconnect();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
 </script>
 <script>
 window.addEventListener('load', () => {
@@ -257,6 +625,31 @@ window.addEventListener('load', () => {
   });
   document.documentElement.classList.add('motion-ready');
 });
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+  const card = event.target.closest('.spotlight-card');
+  if (!card) return;
+  const bounds = card.getBoundingClientRect();
+  card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+  card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+});
+</script>
+<script>
+(() => {
+  const updateTicketNumber = () => {
+    const form = document.querySelector('#booking-form');
+    if (!form) return;
+    const name = form.querySelector('#booking-name')?.value.trim() || '';
+    const seed = name ? [...name].reduce((total, character) => (total + character.charCodeAt(0)) % 10000, 0) : 1;
+    const number = document.querySelector('#ticket-number');
+    if (number) number.textContent = `PSI-${String(seed).padStart(4, '0')}`;
+  };
+  document.addEventListener('input', event => {
+    if (event.target instanceof Element && event.target.closest('#booking-form')) updateTicketNumber();
+  });
+  updateTicketNumber();
+  setInterval(updateTicketNumber, 300);
+})();
 </script>
 <script>
 document.addEventListener('submit', event => {
@@ -269,7 +662,7 @@ document.addEventListener('submit', event => {
   }
   const valueOf = id => {
     const field = bookingForm.querySelector(`#${id}`);
-    if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement)) {
+    if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement) && !(field instanceof HTMLTextAreaElement)) {
       throw new Error(`Missing WhatsApp form field: ${id}`);
     }
     return field.value.trim();
@@ -280,16 +673,30 @@ document.addEventListener('submit', event => {
   const vehicle = valueOf('booking-vehicle');
   const service = valueOf('booking-service');
   const urgency = valueOf('booking-urgency');
+  const note = valueOf('booking-message');
+  const ticketNumber = bookingForm.querySelector('#ticket-number')?.textContent.trim() || 'PSI-0001';
   const lines = [
-    'Olá! Gostaria de agendar um atendimento na PSI Autocenter.',
-    `Nome: ${name}`,
-    `Telefone para retorno: ${phone}`,
-    email ? `E-mail: ${email}` : '',
-    vehicle ? `Veículo: ${vehicle}` : '',
-    service ? `Serviço: ${service}` : '',
-    `Urgência: ${urgency}`
+    '🔴 *PSI AUTOCENTER*',
+    '━━━━━━━━━━━━━━━━━━',
+    '🧾 *PEDIDO DE AGENDAMENTO*',
+    `*Protocolo:* ${ticketNumber}`,
+    '',
+    '👤 *DADOS DO CLIENTE*',
+    `• *Nome:* ${name}`,
+    `• *Telefone:* ${phone}`,
+    email ? `• *E-mail:* ${email}` : null,
+    '',
+    '🚘 *VEÍCULO E SERVIÇO*',
+    `• *Veículo:* ${vehicle}`,
+    `• *Serviço:* ${service}`,
+    `⏱ *Urgência:* ${urgency}`,
+    ...(note ? ['', '📝 *OBSERVAÇÕES*', note] : []),
+    '',
+    '──────────────────',
+    'Olá! Preenchi o formulário do site e gostaria de agendar esse atendimento.',
+    'Podem me informar os horários disponíveis? Obrigado! 🙂'
   ];
-  messageField.value = lines.filter(Boolean).join('\n');
+  messageField.value = lines.filter(line => line !== null).join('\n');
 });
 </script>
 </body>
