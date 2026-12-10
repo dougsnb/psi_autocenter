@@ -113,14 +113,27 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){
   .spotlight-card,.spotlight-card::before{transition:none}
 }
-.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1024px;margin:32px auto 0}
-.testimonial-card{min-width:0;min-height:206px;padding:22px;background:#202020;border:1px solid #383838;border-top:2px solid #d8140f;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
+.review-marquee{position:relative;width:100%;max-width:1024px;margin:32px auto 0;overflow:hidden}
+.review-marquee:before,.review-marquee:after{position:absolute;z-index:2;top:0;bottom:0;width:clamp(24px,6vw,80px);content:"";pointer-events:none}
+.review-marquee:before{left:0;background:linear-gradient(90deg,#1b1b1b,rgba(27,27,27,0))}
+.review-marquee:after{right:0;background:linear-gradient(270deg,#1b1b1b,rgba(27,27,27,0))}
+.review-track{display:flex;width:max-content;will-change:transform;animation:review-scroll 34s linear infinite}
+.review-track.reverse{animation-direction:reverse}
+.review-marquee:hover .review-track,.review-marquee:focus-within .review-track{animation-play-state:paused}
+.review-set{display:flex;flex:none;gap:20px;padding:16px 10px 24px}
+.testimonial-card{width:320px;min-height:206px;flex:none;padding:22px;background:#202020;border:1px solid #383838;border-top:2px solid #d8140f;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
 .testimonial-card:hover{transform:translateY(-3px);border-color:#5a3434;box-shadow:0 14px 30px rgba(0,0,0,.26)}
 .testimonial-heading{display:flex;align-items:center;gap:12px}
 .testimonial-avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%;background:#343434;color:#fff;border:1px solid #555;font-size:14px;font-weight:600}
 .testimonial-name{margin:0;color:#fff;font-size:14px;font-weight:600}
 .testimonial-stars{margin:2px 0 0;color:#ffb020;font-size:13px;letter-spacing:2px}
 .testimonial-quote{margin:18px 0 0;color:#d0d0d0;font-size:14px;line-height:1.6}
+@keyframes review-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .review-track{animation:none}
+  .review-marquee{overflow-x:auto}
+  .review-set[aria-hidden="true"]{display:none}
+}
 
 @keyframes rise-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes car-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -175,10 +188,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .ghost{min-height:44px;display:flex;align-items:center;justify-content:center}
 .wrap{width:100%;padding-inline:clamp(16px,3vw,24px)}
 .spec{min-width:0}
-.service-grid,.review-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
+.service-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
 .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .result-grid>div{min-width:0}
-.review-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
 .dif{min-width:0}
 .fld{min-height:48px;font-size:1rem}
 .fld::placeholder{color:#c7c7c7;opacity:1}
@@ -213,7 +225,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .sec{font-size:clamp(1.2rem,5vw,1.625rem)!important;line-height:1.2}
   .service-heading{align-items:flex-start!important}
   .service-heading .tab{min-height:44px;display:inline-flex;align-items:center}
-  .service-grid,.review-grid{grid-template-columns:1fr!important;gap:12px!important;margin-top:24px!important}
+  .service-grid{grid-template-columns:1fr!important;gap:12px!important;margin-top:24px!important}
   .card{padding:20px 20px 22px}
   .card h3[style]{margin-top:18px!important}
   .dif-grid{grid-template-columns:1fr!important;margin-top:24px!important}
@@ -238,14 +250,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .nav a{font-size:11px}
   .hero{min-height:680px!important;padding-top:24px!important}
   .hero-copy{margin-top:44px!important}
-  .service-grid,.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .dif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .results-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1024px) and (max-width:1439px){
   .service-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  .review-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media(min-width:1440px){
   .wrap{max-width:1200px}
@@ -285,10 +296,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .footer-nav{gap:4px 20px}
   .footer-nav a{font-size:13px}
 }
-.results-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;max-width:1024px;margin:0 auto 64px;padding:0;list-style:none}
-.gallery-card{min-width:0;overflow:hidden;border:1px solid #393939;border-radius:16px;background:#202020;aspect-ratio:4/3}
-.gallery-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s}
-.gallery-card:hover img{transform:scale(1.025);filter:brightness(1.06)}
+.results-gallery{display:flex;gap:16px;width:100%;max-width:1024px;height:400px;margin:0 auto 64px;padding:0;list-style:none}
+.gallery-card{position:relative;display:block;flex:1;min-width:0;height:100%;overflow:hidden;border:1px solid #393939;border-radius:16px;background:#202020;cursor:pointer;transition:flex .5s cubic-bezier(.2,.7,.25,1),border-color .25s,box-shadow .25s}
+.gallery-card:hover,.gallery-card:focus-visible{flex:3;border-color:#d8140f;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+.gallery-card:focus-visible{outline:3px solid #ffd6d3;outline-offset:3px}
+.gallery-card img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.76);transition:filter .4s,transform .6s}
+.gallery-card:hover img,.gallery-card:focus-visible img{filter:brightness(.92);transform:scale(1.025)}
+.gallery-badge{position:absolute;top:18px;left:18px;padding:7px 11px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(20,20,20,.72);color:#fff;font-size:10px;font-weight:600;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.gallery-caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:linear-gradient(180deg,rgba(0,0,0,.06) 20%,rgba(0,0,0,.84) 100%);opacity:0;transition:opacity .3s;pointer-events:none}
+.gallery-card:hover .gallery-caption,.gallery-card:focus-visible .gallery-caption{opacity:1}
+.gallery-caption h3{margin:0 0 6px;color:#fff;font-size:26px;font-weight:600;line-height:1.2}
+.gallery-caption p{max-width:340px;margin:0;color:#eee;font-size:14px;line-height:1.5}
 .contact-layout{
   display:grid;
   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -350,9 +368,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .booking-panel .contact-submit{width:100%;min-height:48px;margin:0!important;border-radius:9px!important;background:#d8140f!important;font-family:'Geist','Outfit',Arial,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
 .booking-panel .contact-submit:hover{background:#e2201a!important}
 @media(max-width:767px){
-  .results-gallery{grid-template-columns:1fr;gap:14px;margin-bottom:48px}
-  .review-grid{grid-template-columns:1fr!important}
-  .gallery-card{aspect-ratio:4/3}
+  .results-gallery{height:auto;flex-direction:column;gap:14px;margin-bottom:48px}
+  .gallery-card{flex:none;height:260px}
+  .gallery-card:hover,.gallery-card:focus-visible{flex:none}
+  .gallery-caption{opacity:1;padding:22px}
+  .gallery-caption h3{font-size:22px}
   .contact-layout{grid-template-columns:1fr;gap:32px;margin-top:40px;padding:28px 20px}
   .contact-copy h2,.contact-intro{max-width:none;text-align:center}
   .contact-eyebrow{text-align:center}
@@ -363,7 +383,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .ticket-field.full{grid-column:auto}
 }
 @media(min-width:768px) and (max-width:1023px){
-  .results-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results-gallery{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-card{height:280px}
+  .gallery-card:hover,.gallery-card:focus-visible{flex:none}
+  .gallery-caption{opacity:1;padding:22px}
+  .gallery-caption h3{font-size:22px}
 }
 </style>
 </helmet>
@@ -397,11 +421,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 <div class="dif-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:36px"><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">01</span><b>Profissionais qualificados</b><span>Equipe treinada e experiente.</span></div><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">02</span><b>Peças de qualidade</b><span>Desempenho e durabilidade.</span></div><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">03</span><b>Preço transparente</b><span>Sem surpresas. Honesto e justo.</span></div><div class="dif spotlight-card"><span class="spotlight-icon" aria-hidden="true">04</span><b>Serviço rápido e confiável</b><span>Atendimento no prazo, com confiança.</span></div></div>
 </section>
 <section id="resultados" class="wrap results" aria-label="Imagens dos serviços realizados" style="margin-top:100px">
-<ul class="results-gallery" aria-label="Imagens dos serviços realizados">
-<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-oil.jpg" alt="Óleo de motor sendo colocado no motor"></li>
-<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-brakes.jpg" alt="Disco de freio em oficina mecânica"></li>
-<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-suspension.jpg" alt="Carro elevado para revisão de suspensão"></li>
-<li class="gallery-card result-photo"><img loading="lazy" decoding="async" src="./assets/gallery-tires.jpg" alt="Pilha de pneus em oficina mecânica"></li>
+<ul class="results-gallery" aria-label="Galeria personalizada dos serviços realizados">
+<li class="gallery-card result-photo" tabindex="0" role="group" aria-label="Troca de óleo: imagem do serviço">
+<img loading="lazy" decoding="async" src="./assets/gallery-oil.jpg" alt="Óleo de motor sendo colocado no motor">
+<span class="gallery-badge">01 · TROCA DE ÓLEO</span>
+<div class="gallery-caption"><h3>Troca de óleo</h3><p>Manutenção cuidadosa para proteger o motor e prolongar sua vida útil.</p></div>
+</li>
+<li class="gallery-card result-photo" tabindex="0" role="group" aria-label="Sistema de freios: imagem do serviço">
+<img loading="lazy" decoding="async" src="./assets/gallery-brakes.jpg" alt="Disco de freio em oficina mecânica">
+<span class="gallery-badge">02 · SISTEMA DE FREIOS</span>
+<div class="gallery-caption"><h3>Sistema de freios</h3><p>Inspeção e manutenção para garantir segurança em cada frenagem.</p></div>
+</li>
+<li class="gallery-card result-photo" tabindex="0" role="group" aria-label="Suspensão e geometria: imagem do serviço">
+<img loading="lazy" decoding="async" src="./assets/gallery-suspension.jpg" alt="Carro elevado para revisão de suspensão">
+<span class="gallery-badge">03 · SUSPENSÃO</span>
+<div class="gallery-caption"><h3>Suspensão e geometria</h3><p>Ajustes precisos para mais estabilidade, conforto e controle ao dirigir.</p></div>
+</li>
+<li class="gallery-card result-photo" tabindex="0" role="group" aria-label="Pneus e balanceamento: imagem do serviço">
+<img loading="lazy" decoding="async" src="./assets/gallery-tires.jpg" alt="Pilha de pneus em oficina mecânica">
+<span class="gallery-badge">04 · PNEUS</span>
+<div class="gallery-caption"><h3>Pneus e balanceamento</h3><p>Troca e balanceamento para uma direção mais estável e segura.</p></div>
+</li>
 </ul>
 </section>
 <section id="agendar" class="contact-layout wrap" aria-labelledby="contact-title">
@@ -441,10 +481,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 <section id="avaliacoes" class="wrap" aria-labelledby="reviews-title" style="margin-top:100px">
 <p class="eye" style="margin-bottom:10px">Avaliações reais</p>
 <h2 id="reviews-title" class="sec hd"><b>O que nossos clientes dizem</b></h2>
-<div class="review-grid">
+<div class="review-marquee" aria-label="Depoimentos de clientes">
+<div class="review-track">
+<div class="review-set">
 <article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar" aria-hidden="true">GL</span><div><h3 class="testimonial-name">Gyan Lucas</h3><div class="testimonial-stars" role="img" aria-label="5 estrelas">★★★★★</div></div></div><p class="testimonial-quote">“Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.”</p></article>
 <article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar" aria-hidden="true">GK</span><div><h3 class="testimonial-name">Gisele Korol</h3><div class="testimonial-stars" role="img" aria-label="5 estrelas">★★★★★</div></div></div><p class="testimonial-quote">“Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.”</p></article>
 <article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar" aria-hidden="true">RA</span><div><h3 class="testimonial-name">Rogerio Alencastro</h3><div class="testimonial-stars" role="img" aria-label="5 estrelas">★★★★★</div></div></div><p class="testimonial-quote">“Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.”</p></article>
+</div>
+<div class="review-set" aria-hidden="true">
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">GL</span><div><h3 class="testimonial-name">Gyan Lucas</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">GK</span><div><h3 class="testimonial-name">Gisele Korol</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">RA</span><div><h3 class="testimonial-name">Rogerio Alencastro</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.”</p></article>
+</div>
+</div>
+</div>
+<div class="review-marquee" aria-hidden="true">
+<div class="review-track reverse">
+<div class="review-set">
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">RA</span><div><h3 class="testimonial-name">Rogerio Alencastro</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">GL</span><div><h3 class="testimonial-name">Gyan Lucas</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">GK</span><div><h3 class="testimonial-name">Gisele Korol</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.”</p></article>
+</div>
+<div class="review-set" aria-hidden="true">
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">RA</span><div><h3 class="testimonial-name">Rogerio Alencastro</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Ótima oficina, com profissionais atenciosos, dispostos a resolver e prevenir problemas.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">GL</span><div><h3 class="testimonial-name">Gyan Lucas</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Excelente atendimento do início ao fim. Equipe atenciosa, transparente e serviço de qualidade, realizado dentro do prazo.”</p></article>
+<article class="testimonial-card"><div class="testimonial-heading"><span class="testimonial-avatar">GK</span><div><h3 class="testimonial-name">Gisele Korol</h3><div class="testimonial-stars">★★★★★</div></div></div><p class="testimonial-quote">“Minha experiência no PSI foi ótima! Todos são muito atenciosos, com ótimo serviço, preço justo e ótima localização.”</p></article>
+</div>
+</div>
 </div>
 </section>
 <div aria-hidden="true" style="margin:90px 0 0;height:14px;background:repeating-linear-gradient(90deg,#4a4a4a 0 1px,transparent 1px 20px);border-bottom:1px solid #3a3a3a"></div>
